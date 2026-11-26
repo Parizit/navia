@@ -1,0 +1,24 @@
+[Unit]
+Description=NAVIA video detector (CIX/NOE)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=root
+SupplementaryGroups=video render
+WorkingDirectory=/opt/lms/video_detector
+ExecStart=/usr/bin/python3 /opt/lms/cabin_occupancy/main.py --config /opt/lms/cabin_occupancy/config.json
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+KillMode=control-group
+TimeoutStopSec=60
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=video-detector
+
+[Install]
+WantedBy=multi-user.target
