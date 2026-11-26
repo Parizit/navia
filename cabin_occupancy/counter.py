@@ -109,7 +109,7 @@ class CountReporter:
                 'addons': {'occupancy': {
                     'count': count, 'previous_count': previous,
                     'available_cameras': cameras}}}
-        log.debug('Количество пассажиров: %s -> %s. Камеры: %s', previous,
+        log.info('Количество пассажиров: %s -> %s. Камеры: %s', previous,
                   count, cameras)
 
         return [create_message(data)]
