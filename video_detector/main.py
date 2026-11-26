@@ -69,7 +69,7 @@ def main() -> None:
     parser.add_argument('--debug', action='store_true',
                         help='Включить отладочные сообщения в консоли и файле')
     args = parser.parse_args()
-    setup_logging(is_debug=args.debug, backup_count=5)
+    setup_logging(config_path=args.config, is_debug=args.debug, backup_count=5)
     cfg = load_config(args.config)
     stop = Event()
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
