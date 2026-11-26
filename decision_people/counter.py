@@ -59,9 +59,9 @@ def timestamp_text(timestamp):
 
 
 def parse_message(message):
-    message = list(message.get('params', {}).get('entity', {}).values())[0]
-    message['objects'] = [[*obj['boxes'], obj['score'], obj['class']]
-                          for obj in message.get('objects', [])]
+    #message = list(message.get('params', {}).get('entity', {}).values())[0]
+    #message['objects'] = [[*obj['boxes'], obj['score'], obj['class']]
+    #                      for obj in message.get('objects', [])]
     if not isinstance(message, dict):
         raise ValueError('Сообщение должно быть JSON-объектом')
 
