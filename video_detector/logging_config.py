@@ -10,7 +10,7 @@ def setup_logging(config_path: str, is_debug: bool = False,
     """Консоль и отдельный файл в logs/ рядом с main.py для каждого конфига.
 
     Файл меняется в полночь; backup_count задаёт число архивных файлов.
-    Имя журнала совпадает с именем конфига без расширения.
+    Имя журнала: <папка модуля>@<имя конфига без расширения>.log.
     Повторный вызов заменяет обработчики navia, не меняя корневой логгер.
     """
     if isinstance(backup_count, bool) or not isinstance(backup_count, int) or backup_count < 1:
@@ -18,7 +18,7 @@ def setup_logging(config_path: str, is_debug: bool = False,
 
     module_dir = Path(__file__).resolve().parent
     config_path = Path(config_path).expanduser().resolve()
-    log_name = f'{config_path.stem}.log'
+    log_name = f'{module_dir.name}@{config_path.stem}.log'
     log_dir = module_dir / 'logs'
     log_dir.mkdir(parents=True, exist_ok=True)
     level = logging.DEBUG if is_debug else logging.INFO
